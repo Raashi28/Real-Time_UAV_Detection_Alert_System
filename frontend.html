@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drone Detection & Alert System</title>
+    <style>
+        body { text-align: center; font-family: Arial, sans-serif; }
+        #notification { display: none; background: red; color: white; padding: 10px; position: fixed; top: 20px; left: 50%; transform: translateX(-50%); }
+    
+    </style>
+    <script>
+        function showAlert() {
+            let notification = document.getElementById("notification");
+            notification.style.display = "block";
+            setTimeout(() => { notification.style.display = "none"; }, 3000);
+        }
+
+        setInterval(() => {
+            fetch("/video_feed")
+                .then(response => response.text())
+                .then(data => {
+                    if (data.includes("drone detected")) { showAlert(); }
+                });
+        }, 2000);
+    </script>
+</head>
+<body>
+
+    <h1>Drone Detection & Alert System</h1>
+    <div id="notification">🚨 Drone Detected! 🚨</div>
+    <img src="frontend.jpg" >
+</body>
+</html>

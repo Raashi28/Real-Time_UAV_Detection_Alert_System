@@ -1,0 +1,5 @@
+train: C:/Users/Ritesh/Desktop/Project/drone_dataset/train/images
+val: C:/Users/Ritesh/Desktop/Project/drone_dataset/valid/images
+
+nc: 1  # Number of classes (change if needed)
+names: ["drone"]  # Class names (update if you have more)
